@@ -2,6 +2,8 @@
 
 **남북한 통일 시 지적학·소유권 통합 및 재산권 전환 경제학**
 
+Author: **Hyeon-Geun Oh (오현근)**, Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea · ORCID: [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
+
 An original academic working paper, **Lean 4 formalization**, and **Python verification & simulation suite** extending the companion repository [`ohhyeongeun/post-labor-asi-political-economy`](https://github.com/ohhyeongeun/post-labor-asi-political-economy).
 
 ## 한국어 요약 (Korean Summary)
@@ -71,4 +73,9 @@ For **arXiv / Overleaf**, upload `paper/paper.tex`, `paper/references.bib`, and 
 
 ## Companion Paper
 
-- Hyeon-geun Oh (2026), *Post-Labor ASI Political Economy*: [`ohhyeongeun/post-labor-asi-political-economy`](https://github.com/ohhyeongeun/post-labor-asi-political-economy)
+- Hyeon-Geun Oh (2026), *Post-Labor ASI Political Economy*: [`ohhyeongeun/post-labor-asi-political-economy`](https://github.com/ohhyeongeun/post-labor-asi-political-economy)
+
+
+## AI-Assistance Disclosure
+
+Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. Note that local Lean 4 (`lake`) compilation is pending verification outside the authoring environment.

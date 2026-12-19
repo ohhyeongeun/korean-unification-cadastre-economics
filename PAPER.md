@@ -3,7 +3,8 @@
 **An Institutional, Geodetic, and Formal Economic Analysis**  
 *(남북한 통일 시 지적학·소유권 통합 및 재산권 전환 경제학)*
 
-**Author:** Hyeon-geun Oh (오현근), Cheongju University, Republic of Korea  
+**Author:** Hyeon-Geun Oh (오현근), Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea  
+**ORCID:** [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)  
 **Version:** Working Paper v1.0 (December 2026)  
 **Companion Paper:** [`ohhyeongeun/post-labor-asi-political-economy`](https://github.com/ohhyeongeun/post-labor-asi-political-economy)
 
@@ -46,3 +47,8 @@ Korean unification would require reconciling two fundamentally divergent land ad
 - **Rural Cooperative Equity:** Combining historical-share recognition with egalitarian household shares reduces post-transition Gini inequality without blocking plot transferability.
 
 See `Formalization/UnificationCadastre.lean` for the 11 Lean 4 theorems, `simulations/verify_model.py` for pytest verification and figures, and `paper/references.bib` for all 25 verified references.
+
+
+## AI-Assistance Disclosure
+
+Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. Note that local Lean 4 (`lake`) compilation is pending verification outside the authoring environment.

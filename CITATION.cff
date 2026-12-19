@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this working paper, formalization, or software, please cite it using the metadata below."
+title: "Cadastral Integration & Property-Rights Transition in Korean Unification: An Institutional, Geodetic, and Formal Economic Analysis"
+type: software
+version: "0.1.0"
+date-released: "2026-12-19"
+authors:
+  - family-names: "Oh"
+    given-names: "Hyeon-Geun"
+    affiliation: "Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea"
+    orcid: "https://orcid.org/0009-0007-6327-2520"
+repository-code: "https://github.com/ohhyeongeun/korean-unification-cadastre-economics"
+url: "https://github.com/ohhyeongeun/korean-unification-cadastre-economics"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - Korean unification
+  - cadastre
+  - ISO 19152 LADM
+  - property-rights transition
+  - restitution vs compensation
+  - land-value capture
+  - geodetic harmonization
+  - Lean 4
