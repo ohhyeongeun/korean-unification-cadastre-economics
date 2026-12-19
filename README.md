@@ -4,6 +4,10 @@
 
 Author: **Hyeon-Geun Oh (오현근)**, Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea · ORCID: [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25415166.svg)](https://doi.org/10.5281/zenodo.25415166)
+[![Paper License: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+[![Code License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
+
 An original academic working paper, **Lean 4 formalization**, and **Python verification & simulation suite** extending the companion repository [`ohhyeongeun/post-labor-asi-political-economy`](https://github.com/ohhyeongeun/post-labor-asi-political-economy).
 
 ## 한국어 요약 (Korean Summary)
@@ -65,6 +69,22 @@ pdflatex paper.tex
 pdflatex paper.tex
 ```
 For **arXiv / Overleaf**, upload `paper/paper.tex`, `paper/references.bib`, and (optionally) the generated `simulations/figures/*.png` files.
+
+## How to Cite
+
+> Oh, H.-G. (2026). *Cadastral Integration & Property-Rights Transition in Korean Unification: An Institutional, Geodetic, and Formal Economic Analysis* (Version v0.1.1). Zenodo. https://doi.org/10.5281/zenodo.25415166
+
+```bibtex
+@software{oh2026unificationcadastre,
+  author       = {Oh, Hyeon-Geun},
+  title        = {Cadastral Integration \& Property-Rights Transition in Korean Unification: An Institutional, Geodetic, and Formal Economic Analysis},
+  year         = {2026},
+  version      = {v0.1.1},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25415166},
+  url          = {https://doi.org/10.5281/zenodo.25415166}
+}
+```
 
 ## License
 
