@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{natbib}
+
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+
+\title{Cadastral Integration and Property-Rights Transition in Korean Unification:\\
+An Institutional, Geodetic, and Formal Economic Analysis}
+
+\author{Hyeon-geun Oh\\
+Cheongju University, Republic of Korea\\
+\texttt{https://github.com/ohhyeongeun/korean-unification-cadastre-economics}}
+
+\date{December 2026 (Working Paper v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Korean unification would require reconciling two fundamentally divergent land administration regimes separated since 1945: South Korea's Torrens-inspired, LADM-compatible digital cadastre anchored on KGD2002 (ITRF2000/GRS80), and North Korea's socialist state-and-cooperative ownership regime overlaying post-1990s informal marketized use-rights and legacy Pulkovo-era cartography. Extending the companion framework of \citet{oh2026postlabor} on property-rights transition and distributive justice, this paper integrates historical-institutional comparison, comparative lessons from German reunification and Central/Eastern European (CEE) agrarian transitions, geodetic and ISO~19152 LADM harmonization architecture, and a formal economic model of restitution versus compensation. We characterize the exact welfare threshold at which litigation and anticommons delay losses overwhelm historical-justice gains from in-kind restitution, derive a Henry George land-value capture (LVC) fiscal sufficiency condition for unification infrastructure, and formalize eleven core structural lemmas in pure core Lean~4 alongside a reproducible Python verification suite.
+\end{abstract}
+
+\section{Introduction}
+Reunifying the Korean Peninsula presents one of the most complex property-rights transitions in modern economic history. Unlike routine market reforms, unification must simultaneously resolve seventy-plus years of legal divergence, reconcile multi-generational competing claims over identical physical parcels, harmonize incompatible geodetic datums, and finance massive public infrastructure without imposing crippling distortionary taxation or triggering prolonged investment-freezing litigation.
+
+This working paper extends the political-economic framework introduced in \citet{oh2026postlabor}, shifting the focus from post-labor automation and capital-return distribution to \emph{territorial} property-rights transition. Both domains share a common analytical core: when institutions assign, adjudicate, or transition foundational claims to productive assets, societies face sharp trade-offs among historical justice, distributive equity, allocative efficiency, and transaction-cost delay \citep{coase1960social,demsetz1967toward,libecap1989contracting}.
+
+\section{Divergent Land Administration Systems on the Korean Peninsula}
+Both South and North Korea inherited a common modern cadastral baseline from the colonial-era Joseon Land Survey (1910--1918), which mapped and registered parcels to codify taxable private ownership while simultaneously dispossessing customary cultivators \citep{fedman2012japanese}.
+
+\begin{table}[h]
+\centering
+\caption{Structural Comparison of South and North Korean Land Administration}
+\label{tab:cadastre-comparison}
+\begin{tabular}{lll}
+\toprule
+Dimension & South Korea (ROK) & North Korea (DPRK) \\
+\midrule
+Historical Baseline & 1910--1918 Joseon Land Survey & 1910--1918 Survey + 1946 Land Reform \\
+Core Legal Regime & Private title; digital cadastre & Socialist state / cooperative ownership \\
+Key Modernization & Special Act on Cadastral Resurvey (2021) & Post-1990s informal use-rights \\
+Geodetic Datum & KGD2002 (ITRF2000 / GRS80) & Legacy Pulkovo 1942 / Krassovsky 1940 \\
+Standard Alignment & ISO 19152 LADM compatible & Non-interoperable legacy records \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+South Korea progressively modernized its cadastral framework into a high-precision, legally binding registry governed by spatial-data statutes and the \emph{Special Act on Cadastral Resurvey} \citep{korea2021resurvey}, transitioning paper-era parcel boundaries toward KGD2002 geocentric coordinates. By contrast, North Korea dismantled pre-1945 private ownership through the March~5, 1946 \emph{Ordinance on Land Reform in North Korea} \citep{nkc1946landreform}, followed by collectivization into cooperative farms. Following the 1990s economic crisis and Public Distribution System collapse, informal marketization generated widespread \emph{de facto} trading of housing and land-use rights without formal title protection \citep{lankov2013real,haggard2011witness}.
+
+\section{Comparative Transitional Precedents: Germany and Eastern Europe}
+\subsection{German Reunification and the Cost of Restitution}
+Germany's post-1990 reunification provides the closest institutional analogue to Korean unification. Rapid currency union and privatization through the \emph{Treuhandanstalt} triggered severe output contraction and distributional resentment between eastern and western citizens \citep{akerlof1991east,stack1997colonization}. Critically, Germany adopted the principle of \emph{R{\"u}ckgabe vor Entsch{\"a}digung} (restitution before compensation) under the \emph{Verm{\"o}gensgesetz} (1990), later supplemented by the \emph{Entsch{\"a}digungs- und Ausgleichsleistungsgesetz} (EALG, 1994) for cases excluded from physical return \citep{bverfg2000vermg,sinn1992jumpstart}. Unresolved restitution claims clouded titles, deterred external capital investment, and slowed reconstruction relative to clean-title compensation mechanisms.
+
+\subsection{Central and Eastern European Agrarian Transitions}
+Across Central and Eastern Europe (CEE) and the Former Soviet Union (FSU), land reform choices diverged sharply between physical restitution to pre-collectivization owners, egalitarian distribution to incumbent rural workers, and share-based privatization \citep{swinnen1999political,swinnen2002former}. Empirical reviews show that delayed titling, fragmented co-ownership, and incomplete transferability severely depressed productivity \citep{lerman2001agriculture,rozelle2004success}. Moreover, assigning multiple overlapping exclusion rights to a single physical asset generates a ``tragedy of the anticommons'' in which valuable real estate remains systematically underutilized \citep{heller1998anticommons,buchanan2000symmetric}.
+
+\section{Technical Cadastral Harmonization and LADM Architecture}
+\subsection{Geodetic Datum Transformation}
+Harmonizing North Korean legacy mapping (historically tied to Pulkovo~1942 on the Krassovsky~1940 ellipsoid, EPSG:4284) with South Korea's KGD2002 (ITRF2000/GRS80) requires a conformal 3D similarity transformation using the 7-parameter Bursa--Wolf (Helmert) model \citep{reit1998transformation}:
+\begin{equation}
+\mathbf{X}_{\mathrm{KGD2002}} = \mathbf{T} + (1 + s)\,\mathbf{R}(\omega_x, \omega_y, \omega_z)\,\mathbf{X}_{\mathrm{legacy}},
+\end{equation}
+where $\mathbf{T} = (t_x, t_y, t_z)^\top$ is the origin translation vector, $s$ is the scale factor, and $\mathbf{R}$ is the small-angle rotation matrix estimated via weighted least squares across common control points.
+
+\subsection{AI-Assisted Boundary Reconstruction}
+Because decades of urban redevelopment and collective field consolidation erased many pre-1945 physical markers, full manual surveying across northern provinces is prohibitive in the first transition window. High-resolution satellite, UAV, and LiDAR orthophotos coupled with automated feature extraction and deep fully convolutional networks (FCNs) can rapidly delineate visible parcel boundaries as an initial ``fit-for-purpose'' layer prior to ground verification \citep{crommelinck2016review,xia2019deep}.
+
+\subsection{Multi-Layered Claims via ISO 19152 LADM}
+Rather than forcing premature binary choices between historical deeds and \emph{de facto} occupancy, we adopt the ISO~19152 Land Administration Domain Model (LADM) \citep{lemmen2015ladm,iso19152_2024}. Using \texttt{LA\_Party}, \texttt{LA\_RRR} (Rights, Restrictions, Responsibilities), \texttt{LA\_BAUnit}, and \texttt{LA\_SpatialUnit}, each unified parcel stores an explicit, versioned stack of competing claims:
+\begin{enumerate}
+    \item \textbf{Tier 0} (\emph{verifiedPre1945Title}): Documentary pre-1945 cadastral title.
+    \item \textbf{Tier 1} (\emph{bonaFideOccupancy}): Good-faith long-term occupancy or post-1990s informal use-right.
+    \item \textbf{Tier 2} (\emph{cooperativeShare}): Rural cooperative allocation claim.
+    \item \textbf{Tier 3} (\emph{unverifiedInformalClaim}): Undocumented residual claim.
+\end{enumerate}
+
+\section{Economic Model and Lean 4 Formalization}
+\subsection{Restitution vs.\ Compensation Optimization}
+For a representative northern parcel with baseline post-transition output value $V_{\mathrm{post}} > 0$, historical-justice weight $J_{\mathrm{hist}} \ge 0$, title-cloud delay $T \ge 0$ (years), social discount rate $r$, annual FDI/capital-obsolescence rate $\delta$, and annual litigation/anticommons cost rate $c_{\mathrm{lit}}$, the present-value social welfare of in-kind restitution is:
+\begin{equation}
+W_{\mathrm{rest}}(T) = V_{\mathrm{post}} e^{-(r+\delta)T} + J_{\mathrm{hist}} - c_{\mathrm{lit}} T V_{\mathrm{post}}.
+\end{equation}
+By contrast, fast-track monetary compensation grants clean marketable title immediately ($T=0$), retains partial justice credit $\alpha \in [0,1]$, and incurs fiscal distortion $\phi \cdot \kappa V_{\mathrm{post}}$ (where $\phi = \mathrm{MCF}-1$ is the marginal excess burden of taxation and $\kappa$ is the buyout ratio):
+\begin{equation}
+W_{\mathrm{comp}} = V_{\mathrm{post}} + \alpha J_{\mathrm{hist}} - \phi \kappa V_{\mathrm{post}}.
+\end{equation}
+Monetary compensation dominates whenever $T > T^*(J_{\mathrm{hist}})$, where $W_{\mathrm{rest}}(T^*) = W_{\mathrm{comp}}$.
+
+\subsection{Land-Value Capture (LVC) and Rural Cooperative Equity}
+Consistent with the Henry George Theorem \citep{arnott1979aggregate}, unification infrastructure (rail, power, digital cadastre) generates localized land-rent uplifts $\Delta R$. Capturing a share $\tau \in (0,1)$ via long-term state leases, betterment levies, or community land trusts (CLTs) satisfies budget balance when $\tau \Delta R \ge G + B + S_{\mathrm{CLT}}$, avoiding distortionary labor taxes. In rural cooperative transitions, a hybrid allocation combining historical-share compensation with egalitarian household shares substantially lowers post-transition wealth inequality (Gini coefficient) while preserving transferable farming plots.
+
+\subsection{Lean 4 Formal Verification Summary}
+The repository module \texttt{Formalization/UnificationCadastre.lean} formalizes 11 core theorems in pure core Lean~4 (without external Mathlib dependencies):
+\begin{itemize}
+    \item \textbf{Parcel Partition Integrity}: Non-overlap (\texttt{parcel\_partition\_non\_overlap}), injectivity (\texttt{harmonization\_injective}), and surjectivity (\texttt{harmonization\_surjective}) of harmonized cadastre maps.
+    \item \textbf{LADM Priority Consistency}: Reflexivity, transitivity, antisymmetry, and totality of the four-tier claim-priority relation.
+    \item \textbf{Welfare Dominance Thresholds}: Compensation dominance under high litigation delay (\texttt{compensation\_dominates\_under\_high\_delay}) and restitution viability under zero delay (\texttt{restitution\_preferred\_if\_no\_delay}).
+    \item \textbf{LVC Fiscal Sufficiency}: Budget non-deficit (\texttt{lvc\_budget\_non\_deficit}) and rent monotonicity (\texttt{lvc\_balance\_monotone}).
+\end{itemize}
+
+\section{Conclusion}
+Effective cadastral integration in Korean unification requires decoupling \emph{historical justice} from \emph{physical title blockage}. By pairing an ISO~19152 LADM multi-layered registry with automated boundary reconstruction, fast-track monetary compensation above the litigation-delay threshold, and Henry George land-value capture financing, policymakers can simultaneously safeguard distributive equity, prevent an anticommons investment freeze, and accelerate post-unification convergence.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
