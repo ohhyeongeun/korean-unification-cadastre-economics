@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this working paper, formalization, or software, please cite it using the metadata below."
+message: "If you use this working paper, formalization, or software, please cite it using the metadata below. Dual-licensed: CC-BY-4.0 (paper text/figures) and MIT (code/Lean 4)."
 title: "Cadastral Integration & Property-Rights Transition in Korean Unification: An Institutional, Geodetic, and Formal Economic Analysis"
 type: software
-version: "0.1.0"
+version: "0.1.1"
 date-released: "2026-12-19"
 authors:
   - family-names: "Oh"
@@ -11,9 +11,7 @@ authors:
     orcid: "https://orcid.org/0009-0007-6327-2520"
 repository-code: "https://github.com/ohhyeongeun/korean-unification-cadastre-economics"
 url: "https://github.com/ohhyeongeun/korean-unification-cadastre-economics"
-license:
-  - MIT
-  - CC-BY-4.0
+license: "CC-BY-4.0"
 keywords:
   - Korean unification
   - cadastre
