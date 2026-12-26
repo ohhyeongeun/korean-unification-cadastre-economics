@@ -25,11 +25,16 @@ An Institutional, Geodetic, and Formal Economic Analysis}
 
 \date{December 2026 (Working Paper v1.0)}
 
+\usepackage{array}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 Korean unification would require reconciling two fundamentally divergent land administration regimes separated since 1945: South Korea's Torrens-inspired, LADM-compatible digital cadastre anchored on KGD2002 (ITRF2000/GRS80), and North Korea's socialist state-and-cooperative ownership regime overlaying post-1990s informal marketized use-rights and legacy Pulkovo-era cartography. Extending the companion framework of \citet{oh2026postlabor} on property-rights transition and distributive justice, this paper integrates historical-institutional comparison, comparative lessons from German reunification and Central/Eastern European (CEE) agrarian transitions, geodetic and ISO~19152 LADM harmonization architecture, and a formal economic model of restitution versus compensation. We characterize the exact welfare threshold at which litigation and anticommons delay losses overwhelm historical-justice gains from in-kind restitution, derive a Henry George land-value capture (LVC) fiscal sufficiency condition for unification infrastructure, and formalize eleven core structural lemmas in pure core Lean~4 alongside a reproducible Python verification suite.
+
+\medskip
+\noindent\textbf{Keywords:} Korean unification; cadastre; property rights; restitution and compensation; Land Administration Domain Model; land value capture
 \end{abstract}
 
 \section{Introduction}
@@ -42,22 +47,23 @@ Both South and North Korea inherited a common modern cadastral baseline from the
 
 \begin{table}[h]
 \centering
-\caption{Structural Comparison of South and North Korean Land Administration}
+\caption{Structural Comparison of South and North Korean Land Administration. Source: compiled by the author from the works cited in this section.}
 \label{tab:cadastre-comparison}
-\begin{tabular}{lll}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
 \toprule
 Dimension & South Korea (ROK) & North Korea (DPRK) \\
 \midrule
 Historical Baseline & 1910--1918 Joseon Land Survey & 1910--1918 Survey + 1946 Land Reform \\
 Core Legal Regime & Private title; digital cadastre & Socialist state / cooperative ownership \\
-Key Modernization & Special Act on Cadastral Resurvey (2021) & Post-1990s informal use-rights \\
+Key Modernization & Special Act on Cadastral Resurvey (2011) & Post-1990s informal use-rights \\
 Geodetic Datum & KGD2002 (ITRF2000 / GRS80) & Legacy Pulkovo 1942 / Krassovsky 1940 \\
 Standard Alignment & ISO 19152 LADM compatible & Non-interoperable legacy records \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-South Korea progressively modernized its cadastral framework into a high-precision, legally binding registry governed by spatial-data statutes and the \emph{Special Act on Cadastral Resurvey} \citep{korea2021resurvey}, transitioning paper-era parcel boundaries toward KGD2002 geocentric coordinates. By contrast, North Korea dismantled pre-1945 private ownership through the March~5, 1946 \emph{Ordinance on Land Reform in North Korea} \citep{nkc1946landreform}, followed by collectivization into cooperative farms. Following the 1990s economic crisis and Public Distribution System collapse, informal marketization generated widespread \emph{de facto} trading of housing and land-use rights without formal title protection \citep{lankov2013real,haggard2011witness}.
+South Korea progressively modernized its cadastral framework into a high-precision, legally binding registry governed by spatial-data statutes and the \emph{Special Act on Cadastral Resurvey}, enacted in 2011 and cited here in its 2021 version \citep{korea2021resurvey}, transitioning paper-era parcel boundaries toward KGD2002 geocentric coordinates. By contrast, North Korea dismantled pre-1945 private ownership through the March~5, 1946 \emph{Ordinance on Land Reform in North Korea} \citep{nkc1946landreform}, followed by collectivization into cooperative farms. Following the 1990s economic crisis and Public Distribution System collapse, informal marketization generated widespread \emph{de facto} trading of housing and land-use rights without formal title protection \citep{lankov2013real,haggard2011witness}.
 
 \section{Comparative Transitional Precedents: Germany and Eastern Europe}
 \subsection{German Reunification and the Cost of Restitution}
@@ -78,7 +84,7 @@ where $\mathbf{T} = (t_x, t_y, t_z)^\top$ is the origin translation vector, $s$ 
 Because decades of urban redevelopment and collective field consolidation erased many pre-1945 physical markers, full manual surveying across northern provinces is prohibitive in the first transition window. High-resolution satellite, UAV, and LiDAR orthophotos coupled with automated feature extraction and deep fully convolutional networks (FCNs) can rapidly delineate visible parcel boundaries as an initial ``fit-for-purpose'' layer prior to ground verification \citep{crommelinck2016review,xia2019deep}.
 
 \subsection{Multi-Layered Claims via ISO 19152 LADM}
-Rather than forcing premature binary choices between historical deeds and \emph{de facto} occupancy, we adopt the ISO~19152 Land Administration Domain Model (LADM) \citep{lemmen2015ladm,iso19152_2024}. Using \texttt{LA\_Party}, \texttt{LA\_RRR} (Rights, Restrictions, Responsibilities), \texttt{LA\_BAUnit}, and \texttt{LA\_SpatialUnit}, each unified parcel stores an explicit, versioned stack of competing claims:
+Rather than forcing premature binary choices between historical deeds and \emph{de facto} occupancy, we adopt the ISO~19152 Land Administration Domain Model (LADM) \citep{lemmen2015ladm,iso19152_2024}. Using \texttt{LA\_\allowbreak{}Party}, \texttt{LA\_\allowbreak{}RRR} (Rights, Restrictions, Responsibilities), \texttt{LA\_\allowbreak{}BAUnit}, and \texttt{LA\_\allowbreak{}Spatial\allowbreak{}Unit}, each unified parcel stores an explicit, versioned stack of competing claims:
 \begin{enumerate}
     \item \textbf{Tier 0} (\emph{verifiedPre1945Title}): Documentary pre-1945 cadastral title.
     \item \textbf{Tier 1} (\emph{bonaFideOccupancy}): Good-faith long-term occupancy or post-1990s informal use-right.
@@ -102,19 +108,30 @@ Monetary compensation dominates whenever $T > T^*(J_{\mathrm{hist}})$, where $W_
 Consistent with the Henry George Theorem \citep{arnott1979aggregate}, unification infrastructure (rail, power, digital cadastre) generates localized land-rent uplifts $\Delta R$. Capturing a share $\tau \in (0,1)$ via long-term state leases, betterment levies, or community land trusts (CLTs) satisfies budget balance when $\tau \Delta R \ge G + B + S_{\mathrm{CLT}}$, avoiding distortionary labor taxes. In rural cooperative transitions, a hybrid allocation combining historical-share compensation with egalitarian household shares substantially lowers post-transition wealth inequality (Gini coefficient) while preserving transferable farming plots.
 
 \subsection{Lean 4 Formal Verification Summary}
-The repository module \texttt{Formalization/UnificationCadastre.lean} formalizes 11 core theorems in pure core Lean~4 (without external Mathlib dependencies):
+The repository module \texttt{Formalization/\allowbreak{}Unification\allowbreak{}Cadastre.\allowbreak{}lean} formalizes 11 core theorems in pure core Lean~4 (without external Mathlib dependencies):
 \begin{itemize}
-    \item \textbf{Parcel Partition Integrity}: Non-overlap (\texttt{parcel\_partition\_non\_overlap}), injectivity (\texttt{harmonization\_injective}), and surjectivity (\texttt{harmonization\_surjective}) of harmonized cadastre maps.
+    \item \textbf{Parcel Partition Integrity}: Non-overlap (\texttt{parcel\_\allowbreak{}partition\_\allowbreak{}non\_\allowbreak{}overlap}), injectivity (\texttt{harmonization\_\allowbreak{}injective}), and surjectivity (\texttt{harmonization\_\allowbreak{}surjective}) of harmonized cadastre maps.
     \item \textbf{LADM Priority Consistency}: Reflexivity, transitivity, antisymmetry, and totality of the four-tier claim-priority relation.
-    \item \textbf{Welfare Dominance Thresholds}: Compensation dominance under high litigation delay (\texttt{compensation\_dominates\_under\_high\_delay}) and restitution viability under zero delay (\texttt{restitution\_preferred\_if\_no\_delay}).
-    \item \textbf{LVC Fiscal Sufficiency}: Budget non-deficit (\texttt{lvc\_budget\_non\_deficit}) and rent monotonicity (\texttt{lvc\_balance\_monotone}).
+    \item \textbf{Welfare Dominance Thresholds}: Compensation dominance under high litigation delay (\texttt{compensation\_\allowbreak{}dominates\_\allowbreak{}under\_\allowbreak{}high\_\allowbreak{}delay}) and restitution viability under zero delay (\texttt{restitution\_\allowbreak{}preferred\_\allowbreak{}if\_\allowbreak{}no\_\allowbreak{}delay}).
+    \item \textbf{LVC Fiscal Sufficiency}: Budget non-deficit (\texttt{lvc\_\allowbreak{}budget\_\allowbreak{}non\_\allowbreak{}deficit}) and rent monotonicity (\texttt{lvc\_\allowbreak{}balance\_\allowbreak{}monotone}).
 \end{itemize}
 
+\section{Limitations}
+The model is not calibrated. Output value, the justice weight, litigation cost and the buyout ratio are symbols or illustrative inputs, so the delay threshold $T^{*}$ has no estimated value for Korea.
+
+Historical justice enters as a single monetary weight $J_{\mathrm{hist}}$. That simplification makes the comparison possible and also settles part of the moral question by assumption.
+
+German and Central European restitution took place under different income gaps, records and institutions, so these cases suggest mechanisms and do not predict outcomes.
+
+The description of current North Korean registers and datums rests on secondary literature. The transformation parameters would have to be measured at common control points.
+
 \section{Conclusion}
-Effective cadastral integration in Korean unification requires decoupling \emph{historical justice} from \emph{physical title blockage}. By pairing an ISO~19152 LADM multi-layered registry with automated boundary reconstruction, fast-track monetary compensation above the litigation-delay threshold, and Henry George land-value capture financing, policymakers can simultaneously safeguard distributive equity, prevent an anticommons investment freeze, and accelerate post-unification convergence.
+Effective cadastral integration in Korean unification requires decoupling \emph{historical justice} from \emph{physical title blockage}. By pairing an ISO~19152 LADM multi-layered registry with automated boundary reconstruction, fast-track monetary compensation above the litigation-delay threshold, and Henry George land-value capture financing, policymakers could, under the conditions stated in the model, protect distributive equity while lowering the risk of an anticommons investment freeze.
 
 \section*{AI-Assistance Disclosure and Licensing}
-Portions of literature verification, drafting, LaTeX formatting, Lean~4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. Note that local Lean~4 (\texttt{lake}) compilation is pending verification outside the authoring environment. Code, Lean~4 formalizations, and simulation scripts are licensed under the MIT License; paper text and figures are licensed under Creative Commons Attribution~4.0 International (CC~BY~4.0).
+Portions of literature verification, drafting, LaTeX formatting, Lean~4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. The Lean file was compiled with Lean~4.37.1 on 26 December 2026 (exit code 0). Code, Lean~4 formalizations, and simulation scripts are licensed under the MIT License; paper text and figures are licensed under Creative Commons Attribution~4.0 International (CC~BY~4.0).
+
+\medskip\noindent In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliographic records against Crossref, to compile the Lean file (Lean 4.37.1, exit code 0), and to draft the added source notes, keywords and limitations.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

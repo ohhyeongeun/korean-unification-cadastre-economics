@@ -41,7 +41,7 @@ korean-unification-cadastre-economics/
 
 ## Build, Verification & Status Notes
 
-> **Authoring Environment Note**: In the automated generation session, the VM container was temporarily stopped before running local compilation, and Lean 4 / `lake` are not preinstalled in the authoring VM. All source files are cleanly written and ready for immediate local verification with the commands below.
+> **Verification**: the Lean file was compiled with Lean 4.37.1 on 26 December 2026 (exit code 0, no `sorry`, no added axiom), and `pytest simulations/verify_model.py` passed 7 of 7 tests on the same day.
 
 ### 1. Lean 4 Formalization Check
 ```bash
@@ -98,4 +98,4 @@ For **arXiv / Overleaf**, upload `paper/paper.tex`, `paper/references.bib`, and 
 
 ## AI-Assistance Disclosure
 
-Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. Note that local Lean 4 (`lake`) compilation is pending verification outside the authoring environment.
+Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. The Lean file was compiled with Lean 4.37.1 on 26 December 2026 (exit code 0).

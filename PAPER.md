@@ -18,7 +18,7 @@ Korean unification would require reconciling two fundamentally divergent land ad
 |---|---|---|
 | **Historical Baseline** | 1910–1918 Joseon Land Survey (Fedman, 2012) | 1910–1918 Survey + 1946 Land Reform |
 | **Core Legal Regime** | Private ownership; digital registry | Socialist state / cooperative ownership |
-| **Key Modernization** | Special Act on Cadastral Resurvey (2021) | Post-1990s informal housing & use-rights |
+| **Key Modernization** | Special Act on Cadastral Resurvey (2011) | Post-1990s informal housing & use-rights |
 | **Geodetic Datum** | KGD2002 (ITRF2000 / GRS80) | Legacy Pulkovo 1942 / Krassovsky 1940 |
 | **Standard Alignment** | ISO 19152 LADM compatible | Non-interoperable legacy records |
 
@@ -49,6 +49,15 @@ Korean unification would require reconciling two fundamentally divergent land ad
 See `Formalization/UnificationCadastre.lean` for the 11 Lean 4 theorems, `simulations/verify_model.py` for pytest verification and figures, and `paper/references.bib` for all 25 verified references.
 
 
+## Limitations
+
+- The model is not calibrated. Output value, the justice weight, litigation cost and the buyout ratio are symbols or illustrative inputs, so the delay threshold $T^{*}$ has no estimated value for Korea.
+- Historical justice enters as a single monetary weight $J_{\mathrm{hist}}$. That simplification makes the comparison possible and also settles part of the moral question by assumption.
+- German and Central European restitution took place under different income gaps, records and institutions, so these cases suggest mechanisms and do not predict outcomes.
+- The description of current North Korean registers and datums rests on secondary literature. The transformation parameters would have to be measured at common control points.
+
 ## AI-Assistance Disclosure
 
-Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. Note that local Lean 4 (`lake`) compilation is pending verification outside the authoring environment.
+Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. The Lean file was compiled with Lean 4.37.1 on 26 December 2026 (exit code 0).
+
+In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliographic records against Crossref, to compile the Lean file (Lean 4.37.1, exit code 0), and to draft the added source notes, keywords and limitations.
