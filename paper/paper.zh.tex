@@ -1,0 +1,141 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\xeCJKsetup{AutoFakeSlant=true}
+\usepackage{graphicx,booktabs,array,tabularx,xcolor,enumitem}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!55!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{xurl}
+\linespread{1.2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{2em}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\renewcommand{\refname}{参考文献}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\usepackage{float,multirow}
+\xeCJKsetup{CJKspace=false}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\title{朝鲜半岛统一中的地籍整合与产权转型：\\制度、大地测量与形式经济学分析}
+\author{吴贤根（Hyeon-Geun Oh）\\ 清州大学地籍学科，韩国清州\\ \small ORCID: \href{https://orcid.org/0009-0007-6327-2520}{0009-0007-6327-2520}}
+\date{2026年12月（工作论文 v1.0）\\[2pt] \small 中文译本；内容如有出入，以英文版为准}
+\begin{document}
+\maketitle
+\begin{abstract}
+朝鲜半岛统一须协调自1945年分离以来根本分歧的两套土地管理制度：韩国受Torrens制度启发、与LADM兼容并以KGD2002（ITRF2000/GRS80）为基准的数字地籍，以及朝鲜的社会主义国家与合作社所有制，后者之上又叠加了1990年代以后非正式的市场化使用权与普尔科沃时代遗留的制图。本文扩展\citet{oh2026postlabor}关于产权转型与分配正义的姊妹框架，把历史—制度比较、德国统一与中东欧（CEE）农业转型的比较经验、大地测量与ISO~19152 LADM协调架构，以及返还与补偿的形式经济模型结合起来。本文刻画诉讼与反公地延误损失压倒实物返还所带来历史正义收益的确切福利阈值，推导统一基础设施的Henry George土地价值捕获（LVC）财政充足条件，并以纯Lean~4核心语言将十一项核心结构引理形式化，同时提供可重复的Python验证套件。
+
+\medskip
+\noindent\textbf{关键词：}朝鲜半岛统一；地籍；产权；返还与补偿；土地管理领域模型；土地价值捕获
+\end{abstract}
+
+\section{引言}
+重新统一朝鲜半岛，是现代经济史上最复杂的产权转型之一。与常规的市场改革不同，统一必须同时化解七十余年的法律分歧，协调多代人对同一物理宗地的竞争性权利主张，统一互不兼容的大地基准，并为大规模公共基础设施筹资，而又不致施加沉重的扭曲性税收，或引发长期冻结投资的诉讼。
+
+本工作论文扩展\citet{oh2026postlabor}提出的政治经济框架，把焦点从后劳动自动化与资本收益分配转向\emph{领土}上的产权转型。两个领域有共同的分析核心：当制度对生产性资产的根本权利进行分配、裁决或转型时，社会都面临历史正义、分配公平、配置效率与交易成本延误之间的尖锐权衡 \citep{coase1960social,demsetz1967toward,libecap1989contracting}。
+
+\section{朝鲜半岛分歧的土地管理制度}
+韩国与朝鲜都承袭了殖民时期朝鲜土地调查（1910--1918年）所奠定的共同近代地籍基线；该调查测绘并登记宗地，将可课税的私有产权法典化，同时剥夺了习惯耕作者的权利 \citep{fedman2012japanese}。
+
+\begin{table}[h]
+\centering
+\caption{韩国与朝鲜土地管理的结构比较。资料来源：作者据本节所引著作整理。}
+\label{tab:cadastre-comparison}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+维度 & 韩国（ROK） & 朝鲜（DPRK） \\
+\midrule
+历史基线 & 1910--1918年朝鲜土地调查 & 1910--1918年调查＋1946年土地改革 \\
+核心法律制度 & 私有产权；数字地籍 & 社会主义国家/合作社所有制 \\
+主要现代化措施 & 《地籍再调查特别法》（2011年） & 1990年代以后的非正式使用权 \\
+大地基准 & KGD2002（ITRF2000 / GRS80） & 遗留的Pulkovo 1942 / Krassovsky 1940 \\
+标准对接 & 与ISO 19152 LADM兼容 & 不可互操作的遗留记录 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+韩国逐步把地籍框架现代化为高精度且具有法律约束力的登记制度，由空间数据法规与2011年制定（本文引用其2021年版本）的\emph{《地籍再调查特别法》}规范 \citep{korea2021resurvey}，将纸质时代的宗地界线转换到KGD2002地心坐标。相比之下，朝鲜以1946年3月5日的\emph{《北朝鲜土地改革法令》} \citep{nkc1946landreform}废除了1945年以前的私有产权，继而集体化为合作农场。1990年代经济危机与公共配给制崩溃之后，非正式市场化催生了广泛的住房与土地使用权\emph{事实}交易，却没有正式的产权保护 \citep{lankov2013real,haggard2011witness}。
+
+\section{转型先例比较：德国与东欧}
+\subsection{德国统一与返还的代价}
+德国1990年之后的统一，是与朝鲜半岛统一最为接近的制度类比。快速的货币联盟与由\emph{托管局}（Treuhandanstalt）推行的私有化，引发东部严重的产出收缩与东西部民众之间的分配怨恨 \citep{akerlof1991east,stack1997colonization}。关键在于，德国依据1990年\emph{《财产法》}（Verm{\"o}gensgesetz）采取\emph{返还优先于补偿}（R{\"u}ckgabe vor Entsch{\"a}digung）原则，其后又以1994年\emph{《补偿与平衡给付法》}（Entsch{\"a}digungs- und Ausgleichsleistungsgesetz，EALG）补充处理被排除在实物返还之外的情形 \citep{bverfg2000vermg,sinn1992jumpstart}。与产权清晰的补偿机制相比，悬而未决的返还请求使产权蒙上瑕疵，阻碍外部资本投资，并延缓了重建。
+
+\subsection{中东欧的农业转型}
+在中东欧（CEE）与前苏联（FSU）地区，土地改革的选择分化明显：向集体化以前的所有者作实物返还、向在地农村劳动者平均分配，以及基于份额的私有化 \citep{swinnen1999political,swinnen2002former}。实证综述显示，确权延误、共有权分散与可转让性不完整严重压低了生产率 \citep{lerman2001agriculture,rozelle2004success}。此外，对单一实物资产赋予多个重叠的排他权，会造成“反公地悲剧”，使有价值的不动产长期系统性地利用不足 \citep{heller1998anticommons,buchanan2000symmetric}。
+
+\section{地籍技术协调与LADM架构}
+\subsection{大地基准转换}
+要把朝鲜的遗留制图（历史上采用基于Krassovsky~1940椭球的Pulkovo~1942，EPSG:4284）与韩国的KGD2002（ITRF2000/GRS80）相协调，须采用7参数Bursa--Wolf（Helmert）模型作保形三维相似变换 \citep{reit1998transformation}：
+\begin{equation}
+\mathbf{X}_{\mathrm{KGD2002}} = \mathbf{T} + (1 + s)\,\mathbf{R}(\omega_x, \omega_y, \omega_z)\,\mathbf{X}_{\mathrm{legacy}},
+\end{equation}
+其中$\mathbf{T} = (t_x, t_y, t_z)^\top$为原点平移向量，$s$为尺度因子，$\mathbf{R}$为小角度旋转矩阵，各参数以公共控制点上的加权最小二乘法估计。
+
+\subsection{人工智能辅助的界线重建}
+由于数十年的城市再开发与集体农田合并抹去了许多1945年以前的实物界标，在最初的转型窗口内对北部各道作全面人工测量，成本过高而难以实行。高分辨率卫星、无人机与LiDAR正射影像，结合自动特征提取与深度全卷积网络（FCN），可以迅速勾绘可见的宗地界线，作为实地核验之前“适合目的”（fit-for-purpose）的初始图层 \citep{crommelinck2016review,xia2019deep}。
+
+\subsection{借助ISO 19152 LADM的多层权利主张}
+本文不强求在历史契据与\emph{事实}占有之间过早作非此即彼的选择，而采用ISO~19152土地管理领域模型（LADM） \citep{lemmen2015ladm,iso19152_2024}。借助\texttt{LA\_\allowbreak{}Party}、\texttt{LA\_\allowbreak{}RRR}（权利、限制、责任）、\texttt{LA\_\allowbreak{}BAUnit}与\texttt{LA\_\allowbreak{}Spatial\allowbreak{}Unit}，每一统一宗地都保存一个明确且带版本的竞争性主张层叠：
+\begin{enumerate}
+    \item \textbf{第0级}（\emph{verifiedPre1945Title}）：有文件证明的1945年以前地籍产权。
+    \item \textbf{第1级}（\emph{bonaFideOccupancy}）：善意的长期占有，或1990年代以后的非正式使用权。
+    \item \textbf{第2级}（\emph{cooperativeShare}）：农村合作社分配主张。
+    \item \textbf{第3级}（\emph{unverifiedInformalClaim}）：无文件证明的剩余主张。
+\end{enumerate}
+
+\section{经济模型与Lean 4形式化}
+\subsection{返还与补偿的优化}
+设一代表性北部宗地在转型后的基线产出价值为$V_{\mathrm{post}} > 0$，历史正义权重为$J_{\mathrm{hist}} \ge 0$，产权瑕疵延误为$T \ge 0$（年），社会贴现率为$r$，年度外国直接投资/资本过时率为$\delta$，年度诉讼/反公地成本率为$c_{\mathrm{lit}}$，则实物返还的社会福利现值为：
+\begin{equation}
+W_{\mathrm{rest}}(T) = V_{\mathrm{post}} e^{-(r+\delta)T} + J_{\mathrm{hist}} - c_{\mathrm{lit}} T V_{\mathrm{post}}.
+\end{equation}
+相比之下，快速货币补偿立即授予清晰可流通的产权（$T=0$），保留部分正义份额$\alpha \in [0,1]$，并产生财政扭曲$\phi \cdot \kappa V_{\mathrm{post}}$（其中$\phi = \mathrm{MCF}-1$为税收的边际超额负担，$\kappa$为收购比率）：
+\begin{equation}
+W_{\mathrm{comp}} = V_{\mathrm{post}} + \alpha J_{\mathrm{hist}} - \phi \kappa V_{\mathrm{post}}.
+\end{equation}
+只要$T > T^*(J_{\mathrm{hist}})$，货币补偿就占优，其中$W_{\mathrm{rest}}(T^*) = W_{\mathrm{comp}}$。
+
+\subsection{土地价值捕获（LVC）与农村合作社公平}
+与Henry George定理 \citep{arnott1979aggregate}一致，统一基础设施（铁路、电力、数字地籍）会产生局部的地租增值$\Delta R$。以长期国有租约、增值费或社区土地信托（CLT）捕获其中的份额$\tau \in (0,1)$，当$\tau \Delta R \ge G + B + S_{\mathrm{CLT}}$时即可满足预算平衡，从而避免扭曲性的劳动税。在农村合作社转型中，将历史份额补偿与平均的家庭份额相结合的混合分配，可显著降低转型后的财富不平等（基尼系数），同时保留可转让的农地。
+
+\subsection{Lean 4形式化验证概要}
+存储库模块\texttt{Formalization/\allowbreak{}Unification\allowbreak{}Cadastre.\allowbreak{}lean}以纯Lean~4核心语言（不依赖外部Mathlib）将11项核心定理形式化：
+\begin{itemize}
+    \item \textbf{宗地划分完整性}：经协调的地籍映射的不重叠性（\texttt{parcel\_\allowbreak{}partition\_\allowbreak{}non\_\allowbreak{}overlap}）、单射性（\texttt{harmonization\_\allowbreak{}injective}）与满射性（\texttt{harmonization\_\allowbreak{}surjective}）。
+    \item \textbf{LADM优先级一致性}：四级主张优先关系的自反性、传递性、反对称性与完全性。
+    \item \textbf{福利占优阈值}：诉讼延误较高时补偿占优（\texttt{compensation\_\allowbreak{}dominates\_\allowbreak{}under\_\allowbreak{}high\_\allowbreak{}delay}），以及零延误时返还可行（\texttt{restitution\_\allowbreak{}preferred\_\allowbreak{}if\_\allowbreak{}no\_\allowbreak{}delay}）。
+    \item \textbf{LVC财政充足性}：预算无赤字（\texttt{lvc\_\allowbreak{}budget\_\allowbreak{}non\_\allowbreak{}deficit}）与地租单调性（\texttt{lvc\_\allowbreak{}balance\_\allowbreak{}monotone}）。
+\end{itemize}
+
+\section{局限}
+模型未经校准。产出价值、正义权重、诉讼成本与收购比率均为符号或示例输入，因此对朝鲜半岛而言，延误阈值$T^{*}$并没有估计值。
+
+历史正义以单一货币权重$J_{\mathrm{hist}}$进入模型。这一简化使比较成为可能，但也以假设的方式预先决定了部分道德问题。
+
+德国与中欧的返还发生在不同的收入差距、档案记录与制度之下，因此这些案例提示的是机制，而非对结果的预测。
+
+对朝鲜现行登记册与基准的描述依据二手文献。转换参数须在公共控制点上实测。
+
+\section{结论}
+在朝鲜半岛统一中实现有效的地籍整合，须把\emph{历史正义}与\emph{实物产权阻滞}分离开来。在模型所述条件下，若把ISO~19152 LADM多层登记、自动化界线重建、超过诉讼延误阈值时的快速货币补偿以及Henry George土地价值捕获融资结合起来，政策制定者就可以在保护分配公平的同时，降低反公地式投资冻结的风险。
+
+\section*{人工智能辅助声明与许可}
+文献核实、起草、LaTeX排版、Lean~4编码与Python验证脚本的部分工作得到人工智能研究辅助；全部主张、引文、证明与解释均由人类作者负完全责任。Lean文件已于2026年12月26日用Lean~4.37.1编译（退出码0）。代码、Lean~4形式化与模拟脚本采用MIT许可；论文文字与图采用知识共享署名4.0国际许可（CC~BY~4.0）。
+
+\medskip\noindent 在2026年12月26日的修订中，使用Claude（Anthropic）对照Crossref核查文献记录，编译Lean文件（Lean 4.37.1，退出码0），起草新增的资料来源说明、关键词与局限，并准备本中文译本。
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
